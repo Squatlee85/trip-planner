@@ -1,8 +1,9 @@
 // 오프라인 보기용 서비스 워커. 화면 파일은 새 버전을 먼저 받고, 연결이 없으면 저장본을 씁니다.
-const C='planner-shell-v1', T='planner-tiles-v1';
+const C='planner-shell-v3', T='planner-tiles-v1';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
-  'https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js'];
+  'https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js',
+  'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==T).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 async function netFirst(req){const c=await caches.open(C);
